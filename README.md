@@ -72,7 +72,7 @@ curl 'http://localhost:8080/recommend?uid=u_1&scene=movies_multi&limit=3&debug=t
 - [测试与构建指南](CONTRIBUTING.md)
 - [v1 Schema、示例及迁移](docs/contracts/v1/README.md)
 
-对应配套 recommender-articles 仓库 `zh/architecture`：
+下表对应 [recommender-articles 的架构系列](https://github.com/recsyscraft/recommender-articles/tree/main/zh/architecture)。
 
 | 文章 | 本项目阅读位置 |
 | --- | --- |
@@ -99,7 +99,7 @@ MovieLens 1M 在线节点、服务启动与验证见 [在线接入指南](docs/p
 
 ### Reader debug 接口
 
-服务端开关开启且请求 `debug=true` 时，额外返回顶层 `user_profile`（本次使用的召回画像，无画像为 `{}`）和现有结构化 `debug`。不提供 `debugStr`，后续摘要放入 `debug`。
+服务端开关开启且请求 `debug=true` 时，额外返回顶层 `user_profile`（本次使用的召回画像，无画像为 `{}`）和现有结构化 `debug`。
 
 最终返回的 `data.items[].debug` 可包含 `recall_sources`（全部命中源）、`recall_scores`（各源原始分数）和 `ranking`。`ranking` 包含 `model`、`prediction`、`fallback`；模型成功预测时还包含 `features`，为特征名到实际 FP32 输入值的映射。热度降级使用 `model=popularity_fallback`、`fallback=true`，省略 `features`，其 prediction 不代表 GBDT 分。未执行对应阶段时省略相应字段；没有任何诊断字段时省略 item debug。demo 继续使用 `debug.movie_demo` 解释分数。
 

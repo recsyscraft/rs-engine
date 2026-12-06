@@ -77,7 +77,7 @@ The detailed guides below are currently in Chinese:
 - [Testing and build guide](CONTRIBUTING.md)
 - [v1 schemas, examples, and migration](docs/contracts/v1/README.md)
 
-The companion recommender-articles repository provides the architecture series under `zh/architecture`:
+The table maps the [recommender-articles architecture series](https://github.com/recsyscraft/recommender-articles/tree/main/zh/architecture) to this repository.
 
 | Article | Relevant code and concepts |
 | --- | --- |
