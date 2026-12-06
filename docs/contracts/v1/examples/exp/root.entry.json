@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "domain_hash_base": 10000,
+  "domain_hash_seed": "domain-v1",
+  "launch_layers": [
+    "launch.general",
+    "launch.newuser"
+  ],
+  "domains": [
+    {
+      "name": "exclusive",
+      "bucket_start": 0,
+      "bucket_end": 2000,
+      "layers": [
+        "layer.exclusive"
+      ]
+    },
+    {
+      "name": "multi",
+      "bucket_start": 2000,
+      "bucket_end": 10000,
+      "layers": [
+        "layer.ranking",
+        "layer.ui"
+      ]
+    }
+  ]
+}

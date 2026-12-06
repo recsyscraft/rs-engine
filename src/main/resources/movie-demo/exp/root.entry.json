@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "domain_hash_base": 1000,
+  "domain_hash_seed": "movie-demo-v1",
+  "launch_layers": [
+    "baseline"
+  ],
+  "domains": [
+    {
+      "name": "movie_demo",
+      "bucket_start": 0,
+      "bucket_end": 1000,
+      "layers": [
+        "strategy"
+      ]
+    }
+  ]
+}

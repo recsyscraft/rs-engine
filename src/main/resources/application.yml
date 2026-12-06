@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rs-engine
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      indent-output: true
+
+rsengine:
+  chain:
+    config-path: classpath:chains
+  scenes:
+    config-path: "classpath:"
+  debug-enabled: false
+  reload-enabled: false
+  request-budget-ms: 1000
+  output-fields: title,genres,year
+
+logging:
+  pattern:
+    level: "%5p [trace_id=%X{trace_id} request_id=%X{request_id}]"
+  level:
+    root: INFO
+    org.recsyscraft.recommender: DEBUG

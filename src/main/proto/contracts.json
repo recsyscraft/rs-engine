@@ -1,0 +1,10 @@
+{
+  "feature_service.proto": {
+    "source": "feature-server/feature-api/src/main/proto/feature_service.proto",
+    "sha256": "c66ffb090e423c42b5f7d32a4be336bd57afdf3ed232d88e5ebe83f899361ab0"
+  },
+  "prediction.proto": {
+    "source": "prediction-server/proto/prediction.proto",
+    "sha256": "1dbe689f08e3d5d49100b60687c54d5ef6ff60128c334b2953c9868f1d1d8d3c"
+  }
+}

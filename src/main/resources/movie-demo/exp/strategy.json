@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "strategy",
+  "hash_base": 100,
+  "hash_seed": "movie-strategy-v1",
+  "conditions": {},
+  "experiments": [
+    {
+      "name": "movie_control",
+      "bucket_start": 0,
+      "bucket_end": 34,
+      "params": {}
+    },
+    {
+      "name": "movie_personalized",
+      "bucket_start": 34,
+      "bucket_end": 67,
+      "params": {
+        "recall_mode": "preference",
+        "recall_count": 50,
+        "preference_weight": 0.9
+      }
+    },
+    {
+      "name": "movie_popular",
+      "bucket_start": 67,
+      "bucket_end": 100,
+      "params": {
+        "recall_mode": "popular",
+        "recall_count": 15,
+        "preference_weight": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rs-engine Launch v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "conditions": {
+          "$ref": "layer.schema.json#/properties/conditions"
+        },
+        "params": {
+          "$ref": "parameters.schema.json"
+        }
+      },
+      "required": [
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "layer.schema.json",
+      "properties": {
+        "experiments": {
+          "minItems": 1,
+          "maxItems": 1
+        }
+      }
+    }
+  ]
+}

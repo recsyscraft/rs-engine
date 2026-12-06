@@ -1,0 +1,6 @@
+{
+  "chain": "related",
+  "renderer": "json_renderer",
+  "recall_count": 30,
+  "related_mode": true
+}

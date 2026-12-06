@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "layer.ranking",
+  "hash_base": 10000,
+  "hash_seed": "ranking-v1",
+  "conditions": {
+    "country": "US|CA",
+    "user_age_days": {
+      "op": "<",
+      "value": 3
+    }
+  },
+  "experiments": [
+    {
+      "name": "ranking_test",
+      "bucket_start": 0,
+      "bucket_end": 500,
+      "params": {
+        "ranking_multiplier": 1.2
+      }
+    },
+    {
+      "name": "ranking_control",
+      "bucket_start": 9500,
+      "bucket_end": 10000,
+      "params": {}
+    }
+  ]
+}

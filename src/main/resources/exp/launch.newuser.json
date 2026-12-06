@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "launch.newuser",
+  "hash_base": 100,
+  "hash_seed": "newuser_seed",
+  "conditions": {
+    "user_age_days": {
+      "op": "<",
+      "value": 3
+    }
+  },
+  "experiments": [
+    {
+      "name": "newuser_baseline",
+      "bucket_start": 0,
+      "bucket_end": 100,
+      "params": {
+        "onboarding": true
+      }
+    }
+  ]
+}

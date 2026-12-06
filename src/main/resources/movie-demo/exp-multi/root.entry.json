@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "domain_hash_base": 1000,
+  "domain_hash_seed": "multi-v1",
+  "launch_layers": [],
+  "domains": [
+    {
+      "name": "multi",
+      "bucket_start": 0,
+      "bucket_end": 1000,
+      "layers": [
+        "recall_strategy"
+      ]
+    }
+  ]
+}

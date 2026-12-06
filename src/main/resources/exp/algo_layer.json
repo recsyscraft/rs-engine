@@ -1,0 +1,28 @@
+{
+  "name": "algo_layer",
+  "hash_base": 100,
+  "hash_seed": "algo_seed",
+  "experiments": [
+    {
+      "name": "algo_base",
+      "params": {
+        "algo_type": "base",
+        "recall_count": 200
+      },
+      "bucket_start": 0,
+      "bucket_end": 50
+    },
+    {
+      "name": "algo_deep",
+      "params": {
+        "algo_type": "deep",
+        "recall_count": 300,
+        "chain": "experimental"
+      },
+      "bucket_start": 50,
+      "bucket_end": 100
+    }
+  ],
+  "conditions": {},
+  "schema_version": 1
+}

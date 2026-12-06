@@ -1,0 +1,27 @@
+{
+  "name": "ui_layer",
+  "hash_base": 100,
+  "hash_seed": "ui_seed",
+  "experiments": [
+    {
+      "name": "ui_default",
+      "params": {
+        "ui_style": "classic",
+        "card_size": "medium"
+      },
+      "bucket_start": 0,
+      "bucket_end": 70
+    },
+    {
+      "name": "ui_new",
+      "params": {
+        "ui_style": "modern",
+        "card_size": "large"
+      },
+      "bucket_start": 70,
+      "bucket_end": 100
+    }
+  ],
+  "conditions": {},
+  "schema_version": 1
+}

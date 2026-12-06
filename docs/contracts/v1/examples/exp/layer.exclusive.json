@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "layer.exclusive",
+  "hash_base": 10000,
+  "hash_seed": "exclusive-v1",
+  "experiments": [
+    {
+      "name": "strategy_test",
+      "bucket_start": 0,
+      "bucket_end": 500,
+      "params": {
+        "chain": "alternative",
+        "ranking_multiplier": 1.1
+      }
+    },
+    {
+      "name": "strategy_control",
+      "bucket_start": 9500,
+      "bucket_end": 10000,
+      "params": {}
+    }
+  ]
+}

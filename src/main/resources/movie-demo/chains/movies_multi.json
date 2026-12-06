@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "name": "movies_multi",
+  "renderer": "movie_demo_renderer",
+  "processors": [
+    {
+      "name": "recall_manager",
+      "config": {
+        "max_candidates": 50,
+        "sources": [
+          {
+            "name": "movie_preference_source",
+            "size": 50,
+            "timeout_ms": 200,
+            "size_parameter": "preference_size"
+          },
+          {
+            "name": "movie_popular_source",
+            "size": 15,
+            "timeout_ms": 200,
+            "size_parameter": "popular_size",
+            "enabled_parameter": "popular_enabled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "movie_rank",
+      "config": {}
+    }
+  ]
+}

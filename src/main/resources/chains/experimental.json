@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "experimental",
+  "renderer": "json_renderer",
+  "processors": [
+    {
+      "name": "default_processor",
+      "config": {}
+    }
+  ]
+}

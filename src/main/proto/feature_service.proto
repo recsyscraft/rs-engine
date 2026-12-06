@@ -1,0 +1,25 @@
+syntax = "proto3";
+package recsyscraft.feature.v1;
+option java_package = "org.recsyscraft.feature.api.v1";
+option java_multiple_files = true;
+// Read-only serving API. Feeder writes Redis hashes directly.
+service FeatureService { rpc GetFeatures(GetFeaturesRequest) returns (GetFeaturesResponse); }
+message GetFeaturesRequest {
+  string uid = 1; // Empty: skip user fetch (anonymous).
+  repeated string movie_ids = 2; // Ordered, unique, at most 1000.
+  string feature_version = 3; // Empty: server's default version.
+  string trace_id = 4;
+}
+enum LookupStatus { LOOKUP_STATUS_UNSPECIFIED = 0; FOUND = 1; MISSING = 2; }
+message EntityFeatures {
+  string id = 1;
+  LookupStatus status = 2;
+  // Every value is a JSON literal: numbers, quoted strings, arrays or objects.
+  map<string, string> fields_json = 3;
+}
+message GetFeaturesResponse {
+  EntityFeatures user = 1; // Absent for anonymous requests.
+  repeated EntityFeatures movies = 2; // Same order as movie_ids, including missing entries.
+  string feature_version = 3;
+  string trace_id = 4;
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rs-engine parameters v1",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+    "not": {
+      "enum": [
+        "uid",
+        "user_id",
+        "scene",
+        "limit",
+        "exp",
+        "debug",
+        "trace_id",
+        "request_id"
+      ]
+    }
+  },
+  "additionalProperties": {
+    "type": [
+      "string",
+      "number",
+      "boolean"
+    ]
+  }
+}

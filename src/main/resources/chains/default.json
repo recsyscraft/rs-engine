@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "default",
+  "renderer": "json_renderer",
+  "processors": [
+    {
+      "name": "variety_processor",
+      "config": {}
+    }
+  ]
+}

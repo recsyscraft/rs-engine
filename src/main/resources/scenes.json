@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "default_scene": "demo",
+  "scenes": [
+    {
+      "name": "demo",
+      "experiment_path": "exp",
+      "max_limit": 100
+    },
+    {
+      "name": "related",
+      "experiment_path": "exp-related",
+      "max_limit": 50
+    }
+  ]
+}

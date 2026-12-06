@@ -1,0 +1,9 @@
+# Standalone in-memory movie teaching example; ordinary startup keeps the framework fixtures.
+rsengine:
+  chain:
+    config-path: classpath:movie-demo/chains
+  scenes:
+    config-path: classpath:movie-demo
+  demo:
+    data-path: classpath:movie-demo/data
+  debug-enabled: true

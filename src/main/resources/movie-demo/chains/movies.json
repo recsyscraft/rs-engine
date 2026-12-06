@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "movies",
+  "renderer": "movie_demo_renderer",
+  "processors": [
+    {
+      "name": "movie_recall",
+      "config": {}
+    },
+    {
+      "name": "movie_rank",
+      "config": {}
+    }
+  ]
+}

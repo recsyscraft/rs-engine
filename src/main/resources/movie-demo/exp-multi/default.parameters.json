@@ -1,0 +1,7 @@
+{
+  "chain": "movies_multi",
+  "preference_weight": 0.9,
+  "preference_size": 50,
+  "popular_size": 15,
+  "popular_enabled": true
+}

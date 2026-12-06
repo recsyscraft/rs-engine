@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "default_scene": "movies",
+  "scenes": [
+    {
+      "name": "movies",
+      "experiment_path": "exp",
+      "max_limit": 50
+    },
+    {
+      "name": "movies_multi",
+      "experiment_path": "exp-multi",
+      "max_limit": 50
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "launcher",
+  "hash_base": 100,
+  "hash_seed": "launcher_seed",
+  "experiments": [
+    {
+      "name": "launcher_default",
+      "params": {
+        "launcher_version": "v1",
+        "algo_type": "base",
+        "recall_count": 200,
+        "ui_style": "classic",
+        "card_size": "medium"
+      },
+      "bucket_start": 0,
+      "bucket_end": 100
+    }
+  ],
+  "conditions": {},
+  "schema_version": 1
+}

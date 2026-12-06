@@ -1,0 +1,10 @@
+{
+  "models": [{
+    "name": "movie_gbdt",
+    "version": "ml1m-v1",
+    "backend": "gbdt",
+    "default": true,
+    "artifact": "../../recommender-systems/data/movielens-1m/model.txt",
+    "schema": "../../recommender-systems/data/movielens-1m/feature_names.json"
+  }]
+}

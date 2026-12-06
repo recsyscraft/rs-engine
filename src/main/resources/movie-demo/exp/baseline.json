@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "baseline",
+  "hash_base": 100,
+  "hash_seed": "baseline",
+  "conditions": {},
+  "experiments": [
+    {
+      "name": "movie_baseline",
+      "bucket_start": 0,
+      "bucket_end": 100,
+      "params": {
+        "recall_mode": "preference",
+        "recall_count": 50,
+        "preference_weight": 0.6
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "related_algo",
+  "hash_base": 100,
+  "hash_seed": "related_algo",
+  "experiments": [
+    {
+      "name": "algo_deep",
+      "bucket_start": 0,
+      "bucket_end": 100,
+      "params": {
+        "recall_count": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "params": {
+    "ranking_multiplier": 1.0,
+    "ui_style": "classic",
+    "recall_count": 50
+  }
+}

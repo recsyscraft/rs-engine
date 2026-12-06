@@ -1,0 +1,49 @@
+syntax = "proto3";
+package recsyscraft.prediction.v1;
+option java_package = "org.recsyscraft.recommender.prediction.v1";
+option java_multiple_files = true;
+
+service PredictionService {
+    rpc Predict(PredictRequest) returns (PredictResponse);
+    rpc GetModelMetadata(ModelSelector) returns (ModelMetadata);
+}
+message ModelSelector {
+    string name = 1;
+    string version = 2;  // Empty selects configured default; never silently falls back.
+}
+message Candidate {
+    string item_id = 1;
+    repeated float features = 2 [packed = true];  // Exact metadata order; NaN = missing.
+}
+message PredictRequest {
+    string request_id = 1;
+    ModelSelector model = 2;
+    repeated string feature_names = 3;  // Required, exact order; prevents silent column drift.
+    repeated Candidate candidates = 4;
+    bool include_feature_log = 5;  // Caller decides sampling; bounded by batch/message limits.
+    string uid = 6;
+}
+message Prediction {
+    string item_id = 1;
+    map<string, double> predictions = 2;
+}
+message FeatureSnapshot {
+    string item_id = 1;
+    repeated float features = 2 [packed = true];
+    map<string, double> raw_predictions = 3;
+}
+message PredictResponse {
+    string request_id = 1;
+    string model_name = 2;
+    string model_version = 3;
+    repeated Prediction predictions = 4;  // Same order as candidates, no sort/fusion.
+    repeated FeatureSnapshot feature_log = 5;
+}
+message ModelMetadata {
+    string name = 1;
+    string version = 2;
+    string backend = 3;
+    repeated string feature_names = 4;
+    repeated string output_names = 5;
+    uint32 max_batch_size = 6;
+}

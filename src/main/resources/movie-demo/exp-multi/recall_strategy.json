@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "name": "recall_strategy",
+  "hash_base": 100,
+  "hash_seed": "multi-v1",
+  "conditions": {},
+  "experiments": [
+    {
+      "name": "multi_control",
+      "bucket_start": 0,
+      "bucket_end": 50,
+      "params": {}
+    },
+    {
+      "name": "preference_only",
+      "bucket_start": 50,
+      "bucket_end": 100,
+      "params": {
+        "popular_enabled": false,
+        "preference_size": 30
+      }
+    }
+  ]
+}

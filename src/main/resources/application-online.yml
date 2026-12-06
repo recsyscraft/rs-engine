@@ -1,0 +1,27 @@
+# External-service MovieLens chain. Override service addresses with environment variables.
+rsengine:
+  chain:
+    config-path: classpath:movie-online/chains
+  scenes:
+    config-path: classpath:movie-online
+  # Delivery whitelist. Display-only fields come from the snippet hash, so adding one here
+  # only needs a snippet data update - never a chain or feature change.
+  output-fields: title,genres,year,tmdb_id
+  online:
+    data-path: ${MOVIELENS_DATA_PATH:../recommender-systems/data/movielens-1m}
+    feature-target: ${FEATURE_TARGET:localhost:9090}
+    prediction-target: ${PREDICTION_TARGET:localhost:50051}
+    redis-uri: ${REDIS_URI:redis://localhost:6379/0}
+    feature-version: ${FEATURE_VERSION:v1}
+    model-name: movie_gbdt
+    model-version: ${MODEL_VERSION:ml1m-v1}
+    popularity-key: ${POPULARITY_KEY:rs:ml1m:v1:popularity}
+    snippet-key: ${SNIPPET_KEY:rs:ml1m:v1:snippets}
+    feature-timeout-ms: 100
+    prediction-timeout-ms: 100
+    es-url: ${ES_URL:http://localhost:9200}
+    es-tag-index: ${ES_TAG_INDEX:ml1m-movie-tags-v1}
+    es-api-key: ${ES_API_KEY:}
+    milvus-url: ${MILVUS_URL:http://localhost:19530}
+    milvus-collection: ${MILVUS_COLLECTION:ml1m_movie_content_v1}
+    milvus-token: ${MILVUS_TOKEN:}

@@ -1,0 +1,11 @@
+{
+  "conditions": {
+    "user_age_days": {
+      "op": "<",
+      "value": 3
+    }
+  },
+  "params": {
+    "recall_count": 80
+  }
+}

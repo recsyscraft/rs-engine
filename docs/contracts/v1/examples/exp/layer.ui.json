@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "layer.ui",
+  "hash_base": 10000,
+  "hash_seed": "ui-v1",
+  "experiments": [
+    {
+      "name": "ui_test",
+      "bucket_start": 0,
+      "bucket_end": 500,
+      "params": {
+        "ui_style": "compact"
+      }
+    },
+    {
+      "name": "ui_control",
+      "bucket_start": 9500,
+      "bucket_end": 10000,
+      "params": {}
+    }
+  ]
+}

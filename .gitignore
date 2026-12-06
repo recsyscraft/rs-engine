@@ -1,0 +1,41 @@
+# Maven / Java build output
+target/
+/out/
+/bin/
+*.class
+
+# Runtime logs and JVM dumps
+logs/
+*.log
+*.log.*
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Python cache from the demo verification script
+__pycache__/
+*.py[cod]
+
+# Local configuration and temporary files
+.env
+.env.local
+.env.*.local
+/tmp/
+*.tmp
+*.bak
+*~
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.iml
+*.code-workspace
+.project
+.classpath
+.settings/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
