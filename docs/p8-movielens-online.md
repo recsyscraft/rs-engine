@@ -61,7 +61,7 @@ java -jar target/rs-engine-1.0-SNAPSHOT.jar --spring.profiles.active=online
 curl 'http://localhost:8080/recommend?uid=u_1&limit=20'
 ```
 
-变量：MOVIELENS_DATA_PATH、FEATURE_TARGET、PREDICTION_TARGET、REDIS_URI、FEATURE_VERSION、MODEL_VERSION、POPULARITY_KEY、SNIPPET_KEY。online 的 `output-fields` 含 `tmdb_id`；snippet 里仍有 `imdb_id`，要外露只需加进白名单，无需改链路。RPC 上限见 application-online.yml；节点 timeout_ms 仍是包含下游的预算。所有地址默认本机明文，部署传输配置后续完善。
+变量：MOVIELENS_DATA_PATH、FEATURE_TARGET、PREDICTION_TARGET、REDIS_URI、FEATURE_VERSION、MODEL_NAME、MODEL_VERSION、MODEL_PROBABILITY_OUTPUT、POPULARITY_KEY、SNIPPET_KEY。online 的 `output-fields` 含 `tmdb_id`；snippet 里仍有 `imdb_id`，要外露只需加进白名单，无需改链路。RPC 上限见 application-online.yml；节点 timeout_ms 仍是包含下游的预算。所有地址默认本机明文，部署传输配置后续完善。
 
 ## 验证与复现
 

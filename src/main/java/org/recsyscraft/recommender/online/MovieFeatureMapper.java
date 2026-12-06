@@ -1,7 +1,12 @@
 package org.recsyscraft.recommender.online;
 
+import static org.recsyscraft.recommender.online.FeatureValues.number;
+import static org.recsyscraft.recommender.online.FeatureValues.strings;
+
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -9,7 +14,9 @@ import java.util.Set;
 /**
  * Matches train_rank.py, including its genre spelling and explicit zero rules.
  */
-public final class MovieFeatureMapper {
+@Component
+@Profile("online")
+public final class MovieFeatureMapper implements ItemFeatureMapper {
 
     public static final List<String> GENRES = List.of("Action",
             "Adventure",
@@ -62,33 +69,19 @@ public final class MovieFeatureMapper {
         NAMES = List.copyOf(names);
     }
 
-    private MovieFeatureMapper() {
+    @Override
+    public List<String> featureNames() {
+        return NAMES;
     }
 
-    public static double number(Map<String, Object> values, String key) {
-        Object value = values.get(key);
-        if (!(value instanceof Number) || !Double.isFinite(((Number) value).doubleValue())) {
-            throw new IllegalArgumentException("Invalid numeric feature: " + key);
-        }
-
-        return ((Number) value).doubleValue();
+    @Override
+    public void validateItem(Map<String, Object> movie) {
+        strings(movie.get("genres"));
     }
 
-    public static Set<String> strings(Object value) {
-        if (!(value instanceof List<?>)) {
-            throw new IllegalArgumentException("Expected string array");
-        }
-
-        Set<String> result = new LinkedHashSet<>();
-        for (Object item : (List<?>) value) {
-            if (!(item instanceof String)) {
-                throw new IllegalArgumentException("Expected string element");
-            }
-
-            result.add((String) item);
-        }
-
-        return result;
+    @Override
+    public List<Float> mapRow(Map<String, Object> user, Map<String, Object> movie) {
+        return row(user, movie);
     }
 
     @SuppressWarnings("unchecked")

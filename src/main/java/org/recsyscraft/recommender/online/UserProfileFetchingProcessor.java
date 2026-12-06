@@ -15,14 +15,14 @@ import java.util.Map;
 public class UserProfileFetchingProcessor extends Processor {
 
     private final FeatureClient client;
-    private final MovieLensHistory history;
+    private final CandidateExclusions exclusions;
     private final String version;
 
     public UserProfileFetchingProcessor(FeatureClient client,
-            MovieLensHistory history,
+            CandidateExclusions exclusions,
             @Value("${rsengine.online.feature-version:v1}") String version) {
         this.client = client;
-        this.history = history;
+        this.exclusions = exclusions;
         this.version = version;
         if (version.isBlank()) {
             throw new IllegalArgumentException("Explicit feature version required");
@@ -51,7 +51,7 @@ public class UserProfileFetchingProcessor extends Processor {
 
         context.setProperty(OnlineState.class.getName(), new OnlineState(uid, version, profile));
         context.setRecallProfile(profile == null ? Map.of() : profile);
-        context.setRatedHistory(history.rated(uid));
+        context.setRecallExclusions(exclusions.excludedItems(uid));
         if (profile == null && result.getDegradationReason() == null) {
             result.markDegraded("anonymous_or_missing_profile_popularity");
         }

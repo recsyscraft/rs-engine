@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Assembles the final delivery payload: the chain only decides <em>which</em> movies and in which
+ * Assembles the final delivery payload: the chain only decides <em>which</em> items and in which
  * order, this node fills in <em>what to show</em> for each of them.
  *
  * <p>Runs last on unwind (it is the outermost chain node), after ranking and re-ranking have fixed

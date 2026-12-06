@@ -89,6 +89,14 @@ RecommendationService 在入口捕获一次快照；分流、计划和输出版�
 外部客户端必须使用 remainingBudgetMillis 设置客户端超时，并传播 trace_id；协作取消不保证结束阻塞代码。
 正常空候选是 SUCCESS；只有明确有效的 fallback 才调用 result.markDegraded，非零/异常不转换成成功。
 
+## 在线业务扩展
+
+在线排序通过 `ItemFeatureMapper` 获取有序特征契约、校验候选字段并构造模型输入。MovieLens 由 `MovieFeatureMapper` 提供原有 32 维特征。预测客户端在启动时校验列名和顺序，同时校验配置指定的概率字段。模型名称、版本和概率字段分别由 `MODEL_NAME`、`MODEL_VERSION` 和 `MODEL_PROBABILITY_OUTPUT` 指定。自定义概率字段时，令 Prediction Server 模型清单中的 `output_name` 与之匹配。
+
+画像节点通过 `CandidateExclusions` 获取本次请求应排除的候选 ID。MovieLens 实现用完整评分历史生成排除集合，RecallManager 将其与请求已下发记录及配置屏蔽项合并。其他业务可据自己的规则提供候选排除集合，例如按商品的复购规则处理购买历史。
+
+当前 `online` profile 装配一套业务实现。要在同一实例并行接入多个业务，还需要按场景选择特征契约、模型客户端、召回源、存储配置和输出字段。现有 Feature gRPC v1 协议和电影重排规则沿用原实现。
+
 ## 验证你的扩展
 
 用真实输入验证配置错误、有效输出和串行/并发隔离，避免只复制实现逻辑的测试。

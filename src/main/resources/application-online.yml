@@ -13,8 +13,9 @@ rsengine:
     prediction-target: ${PREDICTION_TARGET:localhost:50051}
     redis-uri: ${REDIS_URI:redis://localhost:6379/0}
     feature-version: ${FEATURE_VERSION:v1}
-    model-name: movie_gbdt
+    model-name: ${MODEL_NAME:movie_gbdt}
     model-version: ${MODEL_VERSION:ml1m-v1}
+    probability-output: ${MODEL_PROBABILITY_OUTPUT:high_rating_probability}
     popularity-key: ${POPULARITY_KEY:rs:ml1m:v1:popularity}
     snippet-key: ${SNIPPET_KEY:rs:ml1m:v1:snippets}
     feature-timeout-ms: 100

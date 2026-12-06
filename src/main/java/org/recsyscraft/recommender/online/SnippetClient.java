@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Serving boundary for display snippets: movie_id -> final response fields.
+ * Serving boundary for display snippets: item ID to final response fields.
  *
  * <p>Kept separate from {@link FeatureClient} on purpose. Ranking features and the display payload
  * change for different reasons, so the snippet can gain fields without touching the chain or the

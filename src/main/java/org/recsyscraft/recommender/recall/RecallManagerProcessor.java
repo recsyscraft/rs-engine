@@ -153,7 +153,7 @@ public final class RecallManagerProcessor extends Processor {
     public int process(ExecutionContext context, Result result) {
         List<Source> sources = settings(context.getNodeConfig());
         Set<String> excluded = new HashSet<>(context.getPullHistory());
-        excluded.addAll(context.getRatedHistory());
+        excluded.addAll(context.getRecallExclusions());
         Object blocked = context.getNodeConfig().get("blocked_ids");
         if (blocked instanceof List<?>) {
             for (Object id : (List<?>) blocked) {

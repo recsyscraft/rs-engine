@@ -20,7 +20,7 @@ import java.util.Set;
  */
 @Component
 @Profile("online")
-public class MovieLensHistory {
+public class MovieLensHistory implements CandidateExclusions {
 
     private final Map<String, Set<String>> history;
 
@@ -49,7 +49,8 @@ public class MovieLensHistory {
         history = Map.copyOf(frozen);
     }
 
-    public Set<String> rated(String uid) {
+    @Override
+    public Set<String> excludedItems(String uid) {
         return history.getOrDefault(uid, Set.of());
     }
 }

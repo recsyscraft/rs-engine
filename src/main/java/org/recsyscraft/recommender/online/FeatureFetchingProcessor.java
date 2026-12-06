@@ -20,8 +20,11 @@ public class FeatureFetchingProcessor extends Processor {
 
     private final FeatureClient client;
 
-    public FeatureFetchingProcessor(FeatureClient client) {
+    private final ItemFeatureMapper mapper;
+
+    public FeatureFetchingProcessor(FeatureClient client, ItemFeatureMapper mapper) {
         this.client = client;
+        this.mapper = mapper;
     }
 
     public String getName() {
@@ -37,9 +40,9 @@ public class FeatureFetchingProcessor extends Processor {
         OnlineState state = OnlineState.get(context);
         List<String> ids = result.getDocumentList().stream().map(Document::getId)
                 .collect(Collectors.toList());
-        Map<String, Map<String, Object>> movies;
+        Map<String, Map<String, Object>> itemFeatures;
         try {
-            movies = client.fetch("",
+            itemFeatures = client.fetch("",
                     ids,
                     state.featureVersion,
                     context.getMetadata().getTraceId(),
@@ -47,7 +50,7 @@ public class FeatureFetchingProcessor extends Processor {
         } catch (io.grpc.StatusRuntimeException ex) {
             ServingFallback.requireAllowed(context, ex);
             for (Document doc : result.getDocumentList()) {
-                MovieFeatureMapper.number(doc.getFields(), "popularity_score");
+                FeatureValues.number(doc.getFields(), "popularity_score");
             }
 
             state.popularityFallback = true;
@@ -60,17 +63,17 @@ public class FeatureFetchingProcessor extends Processor {
         Map<String, List<Float>> rows = new LinkedHashMap<>();
         for (Document doc : result.getDocumentList()) {
             context.getDeadline().check();
-            var fields = movies.get(doc.getId());
+            var fields = itemFeatures.get(doc.getId());
             if (fields == null) {
                 continue;
             }
 
             if (state.profile != null) {
-                rows.put(doc.getId(), MovieFeatureMapper.row(state.profile, fields));
+                rows.put(doc.getId(), mapper.mapRow(state.profile, fields));
             }
 
-            MovieFeatureMapper.number(fields, "popularity_score");
-            MovieFeatureMapper.strings(fields.get("genres"));
+            FeatureValues.number(fields, "popularity_score");
+            mapper.validateItem(fields);
             fields.forEach(doc::setField);
             kept.add(doc);
         }

@@ -54,7 +54,7 @@ public class EsTagSource implements RecallSource {
             return List.of();
         }
 
-        var tags = MovieFeatureMapper.strings(rawTags).stream()
+        var tags = FeatureValues.strings(rawTags).stream()
                 .map(MovieFeatureMapper::canonicalGenre).distinct().collect(Collectors.toList());
         if (tags.isEmpty()) {
             return List.of();

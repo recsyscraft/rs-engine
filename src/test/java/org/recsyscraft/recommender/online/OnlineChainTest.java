@@ -152,8 +152,9 @@ class OnlineChainTest {
                 "{\"user_id\":\"u_1\",\"movie_id\":\"old\"}\n"
                     + "{\"user_id\":\"u_1\",\"movie_id\":\"new\"}\n");
         MovieLensHistory history = new MovieLensHistory(new ObjectMapper(), dir.toString());
-        assertEquals(Set.of("old", "new"), history.rated("u_1"));
-        assertThrows(UnsupportedOperationException.class, () -> history.rated("u_1").add("x"));
+        assertEquals(Set.of("old", "new"), history.excludedItems("u_1"));
+        assertThrows(
+                UnsupportedOperationException.class, () -> history.excludedItems("u_1").add("x"));
     }
 
     @Test
@@ -198,12 +199,12 @@ class OnlineChainTest {
                                         new MovieLensHistory(new ObjectMapper(), dir.toString()),
                                         "v1"),
                                 new RerankingProcessor(),
-                                new RankingProcessor(prediction),
-                                new FeatureFetchingProcessor(feature),
+                                new RankingProcessor(prediction, new MovieFeatureMapper()),
+                                new FeatureFetchingProcessor(feature, new MovieFeatureMapper()),
                                 recall(
                                         (c, r) -> {
                                             events.add("recall");
-                                            assertTrue(c.getRatedHistory().contains("old"));
+                                            assertTrue(c.getRecallExclusions().contains("old"));
                                             for (int i = 0; i < 250; i++) {
                                                 r.appendDoc(new Document("m" + i));
                                             }
@@ -237,9 +238,10 @@ class OnlineChainTest {
         var ctx =
                 context(
                         List.of(
-                                new RankingProcessor(client),
+                                new RankingProcessor(client, new MovieFeatureMapper()),
                                 new FeatureFetchingProcessor(
-                                        (u, ids, v, t, d) -> Map.of("a", movie())),
+                                        (u, ids, v, t, d) -> Map.of("a", movie()),
+                                        new MovieFeatureMapper()),
                                 recall((c, r) -> r.appendDoc(new Document("a")))),
                         "");
         ctx.setProperty(OnlineState.class.getName(), new OnlineState("", "v1", null));
@@ -254,7 +256,8 @@ class OnlineChainTest {
         var ctx =
                 context(
                         List.of(
-                                new FeatureFetchingProcessor((u, ids, v, t, d) -> Map.of()),
+                                new FeatureFetchingProcessor(
+                                        (u, ids, v, t, d) -> Map.of(), new MovieFeatureMapper()),
                                 recall((c, r) -> r.appendDoc(new Document("a")))),
                         "u");
         ctx.setProperty(OnlineState.class.getName(), new OnlineState("u", "v1", user()));
@@ -283,8 +286,8 @@ class OnlineChainTest {
                 context(
                         List.of(
                                 new RerankingProcessor(),
-                                new RankingProcessor(prediction),
-                                new FeatureFetchingProcessor(feature),
+                                new RankingProcessor(prediction, new MovieFeatureMapper()),
+                                new FeatureFetchingProcessor(feature, new MovieFeatureMapper()),
                                 failure),
                         "u");
         assertEquals(-9, ctx.getExecution().execute(ctx, new Result()));
@@ -299,8 +302,8 @@ class OnlineChainTest {
         var ctx =
                 context(
                         List.of(
-                                new RankingProcessor(prediction),
-                                new FeatureFetchingProcessor(feature),
+                                new RankingProcessor(prediction, new MovieFeatureMapper()),
+                                new FeatureFetchingProcessor(feature, new MovieFeatureMapper()),
                                 recall((c, r) -> {})),
                         "u");
         assertEquals(0, ctx.getExecution().execute(ctx, new Result()));
@@ -318,9 +321,10 @@ class OnlineChainTest {
             var plan =
                     TestPlans.plan(
                             List.of(
-                                    new RankingProcessor(prediction),
+                                    new RankingProcessor(prediction, new MovieFeatureMapper()),
                                     new FeatureFetchingProcessor(
-                                            (u, ids, v, t, d) -> Map.of("a", movie())),
+                                            (u, ids, v, t, d) -> Map.of("a", movie()),
+                                            new MovieFeatureMapper()),
                                     recall((c, r) -> r.appendDoc(new Document("a")))));
             var traffic =
                     new org.recsyscraft.recommender.contracts.TrafficResult(
@@ -385,8 +389,9 @@ class OnlineChainTest {
                             new UserProfileFetchingProcessor(
                                     mock(FeatureClient.class), mock(MovieLensHistory.class), "v1"),
                             new RerankingProcessor(),
-                            new RankingProcessor(prediction()),
-                            new FeatureFetchingProcessor(mock(FeatureClient.class)),
+                            new RankingProcessor(prediction(), new MovieFeatureMapper()),
+                            new FeatureFetchingProcessor(
+                                    mock(FeatureClient.class), new MovieFeatureMapper()),
                             new org.recsyscraft.recommender.recall.RecallManagerProcessor(
                                     registry));
             var factory =
@@ -456,7 +461,7 @@ class OnlineChainTest {
                             new org.recsyscraft.recommender.renderers.JsonRenderer());
             var context = new ExecutionContext(new Request(), new Execution(plan));
             context.setRecallProfile(user());
-            context.setRatedHistory(Set.of("rated"));
+            context.setRecallExclusions(Set.of("rated"));
             context.getPullHistory().add("delivered");
             Result result = new Result();
             assertEquals(0, context.getExecution().execute(context, result));

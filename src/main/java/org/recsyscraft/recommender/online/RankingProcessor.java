@@ -20,8 +20,11 @@ public class RankingProcessor extends Processor {
 
     private final PredictionClient client;
 
-    public RankingProcessor(PredictionClient client) {
+    private final ItemFeatureMapper mapper;
+
+    public RankingProcessor(PredictionClient client, ItemFeatureMapper mapper) {
         this.client = client;
+        this.mapper = mapper;
     }
 
     public String getName() {
@@ -42,14 +45,15 @@ public class RankingProcessor extends Processor {
 
         Map<String, Double> scores = new HashMap<>();
         boolean fallback = state.profile == null || state.popularityFallback;
+        PredictionClient.Contract contract = fallback ? null : client.contract();
         if (fallback) {
             for (Document doc : result.getDocumentList()) {
                 scores.put(doc.getId(),
-                        MovieFeatureMapper.number(doc.getFields(), "popularity_score"));
+                        FeatureValues.number(doc.getFields(), "popularity_score"));
             }
 
         } else {
-            if (!client.contract().features.equals(MovieFeatureMapper.NAMES)) {
+            if (!contract.features.equals(mapper.featureNames())) {
                 throw new IllegalStateException("Feature contract mismatch");
             }
 
@@ -57,7 +61,7 @@ public class RankingProcessor extends Processor {
                 Map<String, List<Float>> batch = new LinkedHashMap<>();
                 for (var row : state.rows.entrySet()) {
                     batch.put(row.getKey(), row.getValue());
-                    if (batch.size() == client.contract().maxBatch) {
+                    if (batch.size() == contract.maxBatch) {
                         scores.putAll(client.predict(state.uid,
                                 context.getMetadata().getRequestId(),
                                 batch,
@@ -78,7 +82,7 @@ public class RankingProcessor extends Processor {
                 scores.clear();
                 for (Document doc : result.getDocumentList()) {
                     scores.put(doc.getId(),
-                            MovieFeatureMapper.number(doc.getFields(), "popularity_score"));
+                            FeatureValues.number(doc.getFields(), "popularity_score"));
                 }
 
                 fallback = true;
@@ -101,12 +105,12 @@ public class RankingProcessor extends Processor {
                 diagnostic.put("fallback", fallback);
                 diagnostic.put("model",
                         fallback ? "popularity_fallback"
-                                : client.contract().name + ":" + client.contract().version);
+                                : contract.name + ":" + contract.version);
                 if (!fallback) {
                     Map<String, Object> features = new LinkedHashMap<>();
                     List<Float> row = state.rows.get(doc.getId());
-                    for (int i = 0; i < MovieFeatureMapper.NAMES.size(); i++) {
-                        features.put(MovieFeatureMapper.NAMES.get(i), row.get(i));
+                    for (int i = 0; i < contract.features.size(); i++) {
+                        features.put(contract.features.get(i), row.get(i));
                     }
                     diagnostic.put("features", features);
                 }
@@ -116,7 +120,7 @@ public class RankingProcessor extends Processor {
             doc.setField("ranking_prediction", score);
             doc.setField("ranking_model",
                     fallback ? "popularity_fallback"
-                            : client.contract().name + ":" + client.contract().version);
+                            : contract.name + ":" + contract.version);
         }
 
         result.getDocumentList().sort(Comparator.comparingDouble(Document::getScore).reversed());

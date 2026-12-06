@@ -151,7 +151,7 @@ class GrpcClientsTest {
         assertEquals(Status.Code.DEADLINE_EXCEEDED, error.getStatus().getCode());
     }
 
-    PredictionServiceGrpc.PredictionServiceImplBase prediction(boolean badCoverage) {
+    PredictionServiceGrpc.PredictionServiceImplBase prediction(boolean badCoverage, String output) {
         return new PredictionServiceGrpc.PredictionServiceImplBase() {
 
             public void getModelMetadata(ModelSelector r, StreamObserver<ModelMetadata> out) {
@@ -160,7 +160,7 @@ class GrpcClientsTest {
                                 .setName(r.getName())
                                 .setVersion(r.getVersion())
                                 .addAllFeatureNames(MovieFeatureMapper.NAMES)
-                                .addOutputNames("high_rating_probability")
+                                .addOutputNames(output)
                                 .setMaxBatchSize(1000)
                                 .build());
                 out.onCompleted();
@@ -179,7 +179,7 @@ class GrpcClientsTest {
                                                         badCoverage
                                                                 ? "wrong"
                                                                 : r.getCandidates(0).getItemId())
-                                                .putPredictions("high_rating_probability", 0.75))
+                                                .putPredictions(output, 0.75))
                                 .build());
                 out.onCompleted();
             }
@@ -189,7 +189,12 @@ class GrpcClientsTest {
     @Test
     void predictionPinsMetadataAndMapsOutputById() throws Exception {
         var client =
-                clients.predictionClient(target(prediction(false)), "movie_gbdt", "ml1m-v1", 10000);
+                clients.predictionClient(target(prediction(false, "alternate_probability")),
+                        "movie_gbdt",
+                        "ml1m-v1",
+                        10000,
+                        "alternate_probability",
+                        new MovieFeatureMapper());
         assertEquals("ml1m-v1", client.contract().version);
         assertEquals(
                 Map.of("a", 0.75),
@@ -206,7 +211,12 @@ class GrpcClientsTest {
     @Test
     void predictionRejectsIncompleteResponse() throws Exception {
         var client =
-                clients.predictionClient(target(prediction(true)), "movie_gbdt", "ml1m-v1", 10000);
+                clients.predictionClient(target(prediction(true, "high_rating_probability")),
+                        "movie_gbdt",
+                        "ml1m-v1",
+                        10000,
+                        "high_rating_probability",
+                        new MovieFeatureMapper());
         assertThrows(
                 IllegalStateException.class,
                 () ->

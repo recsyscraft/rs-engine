@@ -134,18 +134,20 @@ public class GrpcClients {
     public PredictionClient predictionClient(@Value("${rsengine.online.prediction-target:localhost:50051}") String target,
             @Value("${rsengine.online.model-name:movie_gbdt}") String name,
             @Value("${rsengine.online.model-version:ml1m-v1}") String version,
-            @Value("${rsengine.online.prediction-timeout-ms:100}") long cap) {
-        if (cap <= 0 || version.isBlank()) {
+            @Value("${rsengine.online.prediction-timeout-ms:100}") long cap,
+            @Value("${rsengine.online.probability-output:high_rating_probability}") String output,
+            ItemFeatureMapper mapper) {
+        if (cap <= 0 || version.isBlank() || output.isBlank()) {
             throw new IllegalArgumentException(
-                    "Explicit model version and positive timeout required");
+                    "Explicit model version, output name and positive timeout required");
         }
 
         var stub = PredictionServiceGrpc.newBlockingStub(channel(target));
         var selector = ModelSelector.newBuilder().setName(name).setVersion(version).build();
         var metadata = stub.withDeadlineAfter(5, TimeUnit.SECONDS).getModelMetadata(selector);
         if (!metadata.getName().equals(name) || !metadata.getVersion().equals(version)
-                || !metadata.getOutputNamesList().contains("high_rating_probability")
-                || !metadata.getFeatureNamesList().equals(MovieFeatureMapper.NAMES)) {
+                || !metadata.getOutputNamesList().contains(output)
+                || !metadata.getFeatureNamesList().equals(mapper.featureNames())) {
             throw new IllegalStateException("Unsupported model contract");
         }
 
@@ -199,7 +201,7 @@ public class GrpcClients {
 
                 Map<String, Double> out = new LinkedHashMap<>();
                 for (var prediction : response.getPredictionsList()) {
-                    Double score = prediction.getPredictionsMap().get("high_rating_probability");
+                    Double score = prediction.getPredictionsMap().get(output);
                     if (score == null || !Double.isFinite(score) || score < 0 || score > 1
                             || out.put(prediction.getItemId(), score) != null) {
                         throw new IllegalStateException("Invalid prediction output");

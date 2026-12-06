@@ -93,7 +93,12 @@ class MovieLensIntegrationTest {
                 try {
                     prediction =
                             clients.predictionClient(
-                                    "localhost:" + port, "movie_gbdt", "ml1m-v1", 1000);
+                                    "localhost:" + port,
+                                    "movie_gbdt",
+                                    "ml1m-v1",
+                                    1000,
+                                    "high_rating_probability",
+                                    new MovieFeatureMapper());
                 } catch (io.grpc.StatusRuntimeException ex) {
                     if (!server.isAlive()) {
                         throw new IllegalStateException(
@@ -131,13 +136,13 @@ class MovieLensIntegrationTest {
 
                         public int process(ExecutionContext context, Result result) {
                             movies.entrySet().stream()
-                                    .filter(e -> !context.getRatedHistory().contains(e.getKey()))
+                                    .filter(e -> !context.getRecallExclusions().contains(e.getKey()))
                                     .sorted(
                                             Comparator
                                                     .<Map.Entry<String, Map<String, Object>>>
                                                             comparingDouble(
                                                                     e ->
-                                                                            MovieFeatureMapper
+                                                                            FeatureValues
                                                                                     .number(
                                                                                             e
                                                                                                     .getValue(),
@@ -159,8 +164,9 @@ class MovieLensIntegrationTest {
                                             new UserProfileFetchingProcessor(
                                                     feature, history, "v1"),
                                             new RerankingProcessor(),
-                                            new RankingProcessor(prediction),
-                                            new FeatureFetchingProcessor(feature),
+                                            new RankingProcessor(prediction, new MovieFeatureMapper()),
+                                            new FeatureFetchingProcessor(
+                                                    feature, new MovieFeatureMapper()),
                                             recall)));
             ExecutionContext context = new ExecutionContext(request, execution);
             Result result = new Result();
@@ -168,7 +174,7 @@ class MovieLensIntegrationTest {
             assertEquals(200, result.getHits());
             assertEquals(1000, result.getTotalHits());
             for (Document doc : result.getDocumentList()) {
-                assertFalse(history.rated("u_1").contains(doc.getId()));
+                assertFalse(history.excludedItems("u_1").contains(doc.getId()));
                 assertTrue(doc.getScore() >= 0 && doc.getScore() <= 1);
             }
 

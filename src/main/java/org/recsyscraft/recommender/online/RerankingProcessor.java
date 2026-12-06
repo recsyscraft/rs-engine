@@ -46,7 +46,7 @@ public class RerankingProcessor extends Processor {
             Document best = null;
             double bestUtility = Double.NEGATIVE_INFINITY;
             for (Document doc : remaining) {
-                Set<String> genres = MovieFeatureMapper.strings(doc.getFields()
+                Set<String> genres = FeatureValues.strings(doc.getFields()
                         .getOrDefault("genres", List.of()));
                 double repetitions = genres.stream().mapToInt(g -> counts.getOrDefault(g, 0)).sum();
                 double utility = doc.getScore() - penalty * (genres.isEmpty() ? 0
@@ -60,7 +60,7 @@ public class RerankingProcessor extends Processor {
             best.setField("rerank_utility", bestUtility);
             ordered.add(best);
             remaining.remove(best);
-            for (String genre : MovieFeatureMapper.strings(best.getFields()
+            for (String genre : FeatureValues.strings(best.getFields()
                     .getOrDefault("genres", List.of()))) {
                 counts.merge(genre, 1, Integer::sum);
             }

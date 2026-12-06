@@ -60,7 +60,7 @@ public class MilvusVectorSource implements RecallSource {
             vector.add(Double.isFinite(weight) ? Math.max(0.0, weight) : 0.0);
         }
 
-        Set<String> eras = MovieFeatureMapper.strings(profile.getOrDefault("fav_eras", List.of()));
+        Set<String> eras = FeatureValues.strings(profile.getOrDefault("fav_eras", List.of()));
         for (int year = 1930; year <= 2010; year += 10) {
             vector.add(eras.contains(year + "s") ? 0.25 : 0.0);
         }

@@ -65,14 +65,14 @@ public class ExecutionContext {
      */
     private Set<String> pullHistory;
 
-    private Set<String> ratedHistory = Set.of();
+    private Set<String> recallExclusions = Set.of();
 
-    public Set<String> getRatedHistory() {
-        return ratedHistory;
+    public Set<String> getRecallExclusions() {
+        return recallExclusions;
     }
 
-    public void setRatedHistory(Set<String> ids) {
-        ratedHistory = Set.copyOf(ids);
+    public void setRecallExclusions(Set<String> ids) {
+        recallExclusions = Set.copyOf(ids);
     }
 
     private Map<String, Object> recallProfile = Map.of();
