@@ -3,3 +3,4 @@ mvnw text eol=lf
 mvnw.cmd text eol=crlf
 *.py text eol=lf
 *.yml text eol=lf
+*.proto text eol=lf
